@@ -1,0 +1,24 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("bank.csv", sep=";", quotechar='"')
+
+print(df.columns.tolist())
+plt.figure()
+plt.hist(df["education"].dropna(), bins=10)
+plt.title("Distribution of Education")
+plt.xlabel("Education")
+plt.ylabel("Frequency")
+plt.show()
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("bank.csv", sep=";", quotechar='"')
+
+plt.figure()
+df["job"].value_counts().plot(kind="bar")
+plt.title("Distribution of Job Types")
+plt.xlabel("Job")
+plt.ylabel("Count")
+plt.show()
